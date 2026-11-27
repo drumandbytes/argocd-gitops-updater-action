@@ -10,21 +10,21 @@
 
 Automatically keep your GitOps repositories up-to-date by checking for new versions of Helm charts and Docker images, creating pull requests with updates, and notifying your team.
 
-## ✨ Features
+## Features
 
-- 🔄 **Automated Version Updates** - Automatically detect and update to latest semantic versions
-- 🎯 **Variant Preservation** - Keeps image variants intact (alpine → alpine, slim → slim)
-- 🔍 **Auto-Discovery** - Automatically find Helm charts and Docker images in your repo
-- 📦 **Multi-Registry Support** - Docker Hub, ghcr.io, quay.io, gcr.io, and more
-- 🚀 **Performance Optimized** - Concurrent async processing for fast version checks
-- 🔒 **Rate Limit Management** - Per-registry rate limiting with authentication support
-- 📊 **Smart Notifications** - Slack, Microsoft Teams, Discord, Telegram support
-- ⚠️ **Major Version Alerts** - Get notified when major version updates are available
-- 🚫 **Ignore Rules** - Blacklist specific images/charts or versions with regex patterns
-- 🏷️ **Semantic Versioning** - Intelligent version comparison and updates
-- 🔐 **GitOps Native** - Works with ArgoCD Applications and Kustomize
+- Automated Version Updates: Automatically detect and update to latest semantic versions
+- Variant Preservation: Keeps image variants intact (alpine → alpine, slim → slim)
+- Auto-Discovery: Automatically find Helm charts and Docker images in your repo
+- Multi-Registry Support: Docker Hub, ghcr.io, quay.io, gcr.io, and more
+- Performance Optimized: Concurrent async processing for fast version checks
+- Rate Limit Management: Per-registry rate limiting with authentication support
+- Smart Notifications: Slack, Microsoft Teams, Discord, Telegram support
+- Major Version Alerts: Get notified when major version updates are available
+- Ignore Rules: Blacklist specific images/charts or versions with regex patterns
+- Semantic Versioning: Intelligent version comparison and updates
+- GitOps Native: Works with ArgoCD Applications and Kustomize
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Basic Usage
 
@@ -80,7 +80,7 @@ jobs:
     slack-webhook-url: ${{ secrets.SLACK_WEBHOOK_URL }}
 ```
 
-## 📋 Configuration File
+## Configuration File
 
 You can either **create `.update-config.yaml` manually** or **use auto-discovery to generate it automatically**.
 
@@ -167,7 +167,7 @@ After merging the auto-discovery PR, subsequent runs will use the config file fo
 
 See [Auto-Discovery Workflow](#auto-discovery-workflow) for a complete example.
 
-## 📖 Inputs
+## Inputs
 
 | Input | Description | Required | Default |
 |-------|-------------|----------|---------|
@@ -191,7 +191,7 @@ See [Auto-Discovery Workflow](#auto-discovery-workflow) for a complete example.
 | `dockerhub-token` | Docker Hub access token | No | - |
 | `github-token` | GitHub token for ghcr.io authentication | No | `${{ github.token }}` |
 
-## 📤 Outputs
+## Outputs
 
 | Output | Description |
 |--------|-------------|
@@ -203,7 +203,7 @@ See [Auto-Discovery Workflow](#auto-discovery-workflow) for a complete example.
 | `pr-number` | Version update pull request number (if created) |
 | `pr-url` | Version update pull request URL (if created) |
 
-## 🔧 Advanced Usage
+## Advanced Usage
 
 ### Auto-Discovery Workflow
 
@@ -260,10 +260,10 @@ Test without making changes:
 ```
 
 **Benefits of built-in notifications:**
-- ✅ Automatically formatted with update details
-- ✅ Includes PR links, operation status, and update summary
-- ✅ No additional workflow steps needed
-- ✅ Consistent formatting across all notification platforms
+- Automatically formatted with update details
+- Includes PR links, operation status, and update summary
+- No additional workflow steps needed
+- Consistent formatting across all notification platforms
 
 **Supported methods:** `slack`, `discord`, `microsoft-teams`, `telegram`, or `none`
 
@@ -291,7 +291,7 @@ See [Notification Examples](#-notification-examples) section below for detailed 
       });
 ```
 
-## 🔐 Authentication Setup
+## Authentication Setup
 
 ### Docker Hub (Recommended)
 
@@ -320,7 +320,7 @@ The action automatically uses `${{ github.token }}` for ghcr.io authentication. 
     github-token: ${{ secrets.CUSTOM_GITHUB_TOKEN }}
 ```
 
-## 📊 Performance & Rate Limits
+## Performance & Rate Limits
 
 ### Performance Features
 
@@ -343,25 +343,25 @@ The action automatically uses `${{ github.token }}` for ghcr.io authentication. 
 
 **Tip**: Authenticate with Docker Hub to increase rate limits (100→200 req/6h) and concurrency (3→5).
 
-## 🎯 Supported Registries
+## Supported Registries
 
-- ✅ Docker Hub (`dockerhub`, `docker.io`)
-- ✅ GitHub Container Registry (`ghcr.io`)
-- ✅ Quay.io (`quay.io`)
-- ✅ Google Container Registry (`gcr.io`)
-- ✅ Amazon ECR (public)
-- ✅ Custom registries with standard APIs
+- Docker Hub (`dockerhub`, `docker.io`)
+- GitHub Container Registry (`ghcr.io`)
+- Quay.io (`quay.io`)
+- Google Container Registry (`gcr.io`)
+- Amazon ECR (public)
+- Custom registries with standard APIs
 
-## 📝 Notification Examples
+## Notification Examples
 
 **The action has built-in notification support** - no need to use external notification actions! Simply configure the appropriate webhook URL and notification method in the action inputs.
 
 All notifications automatically include:
-- 📦 Update completion status
-- 🔌 Pull request link and number
-- ⚙️ Operation type (created/updated)
-- 📝 PR title
-- 📋 Detailed update summary
+- Update completion status
+- Pull request link and number
+- Operation type (created/updated)
+- PR title
+- Detailed update summary
 
 ### Slack
 
@@ -390,7 +390,7 @@ slack-webhook-url: ${{ secrets.SLACK_WEBHOOK_URL }}
 
 ### Microsoft Teams
 
-> **⚠️ Note:** Microsoft Teams support is implemented according to the official Microsoft Teams Incoming Webhook API documentation but has not been personally tested by the maintainer due to Teams Free tier limitations. The implementation follows the same pattern as other notification platforms (Slack, Discord, Telegram) which have been tested. If you encounter issues, please [report them](https://github.com/drumandbytes/argocd-gitops-updater-action/issues).
+> **Note:** Microsoft Teams support is implemented according to the official Microsoft Teams Incoming Webhook API documentation but has not been personally tested by the maintainer due to Teams Free tier limitations. The implementation follows the same pattern as other notification platforms (Slack, Discord, Telegram) which have been tested. If you encounter issues, please [report them](https://github.com/drumandbytes/argocd-gitops-updater-action/issues).
 
 **Prerequisites:** You need Microsoft Teams with a team and channel (work/school account). Free tier may have limitations.
 
@@ -462,7 +462,7 @@ telegram-bot-token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
 telegram-chat-id: ${{ secrets.TELEGRAM_CHAT_ID }}
 ```
 
-## 🛠️ Troubleshooting
+## Troubleshooting
 
 ### Rate Limit Errors (429)
 
@@ -490,7 +490,7 @@ This is by design. The action only updates within the same major version for saf
 2. Missing permissions (add `contents: write` and `pull-requests: write`)
 3. Branch already exists (configure `pr-branch` with unique name)
 
-## 🤝 Contributing
+## Contributing
 
 Contributions welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, code style, and PR guidelines.
 
@@ -499,11 +499,11 @@ The codebase includes:
 - ruff for linting and formatting
 - CI workflow for automated testing
 
-## 📄 License
+## License
 
 MIT License - see [LICENSE](LICENSE) file for details
 
-## 🔗 Links
+## Links
 
 - [Issue Tracker](https://github.com/drumandbytes/argocd-gitops-updater-action/issues)
 - [Changelog](CHANGELOG.md)

@@ -33,7 +33,7 @@ Brief description of the changes.
 
 Automated by release-please from the PR title on squash-merge: `feat:` → minor,
 `fix:`/`perf:` → patch, `feat!:` → major, `chore:`/`docs:`/`ci:` → none. No labels
-needed — see [CONTRIBUTING.md](../CONTRIBUTING.md).
+needed, see [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## Checklist
 
