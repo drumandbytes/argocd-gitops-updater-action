@@ -6,7 +6,7 @@
 
 ## Action Contract
 
-`action.yml` is the API, read it directly for the full input/output list rather than trusting this summary. Key points not obvious from a skim:
+`action.yml` is the API: read it directly for the full input/output list rather than trusting this summary. Key points not obvious from a skim:
 - `create-pr` uses `peter-evans/create-pull-request`; PR creation is skipped entirely in `dry-run` mode.
 - When `auto-discover: true` finds new resources, it opens a *separate* discovery PR and the run stops there (`exit 0`); version updates only happen on a subsequent run, after that PR is reviewed/merged.
 - Notifications (Slack/Teams/Discord/Telegram) are independent, all-optional, fire-and-forget (`|| echo "Failed to send..."`: a bad webhook never fails the job).
@@ -24,4 +24,4 @@ CI (`drumandbytes/reusable-actions/.github/workflows/python-action-ci.yml`) gate
 
 ## Release
 
-release-please owns `version.txt`, `.release-please-manifest.json`, and `CHANGELOG.md`, never hand-edit them. Squash-merge PRs with Conventional Commits titles (`feat:`, `fix:`, `feat!:`/`BREAKING CHANGE:`); `chore:`/`docs:`/`ci:`/`test:` don't trigger a release. Merging the release-please PR cuts the release and moves the floating `v2`/`v2.N` tags. Patch-only release-please PRs (author `dnb-robot[bot]`) auto-merge via `auto-merge.yml`.
+release-please owns `version.txt`, `.release-please-manifest.json`, and `CHANGELOG.md`; never hand-edit them. Squash-merge PRs with Conventional Commits titles (`feat:`, `fix:`, `feat!:`/`BREAKING CHANGE:`); `chore:`/`docs:`/`ci:`/`test:` don't trigger a release. Merging the release-please PR cuts the release and moves the floating `v2`/`v2.N` tags. Patch-only release-please PRs (author `dnb-robot[bot]`) auto-merge via `auto-merge.yml`.

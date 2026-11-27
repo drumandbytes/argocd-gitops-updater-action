@@ -119,7 +119,7 @@ Dependabot is configured to prefix its PRs with `fix(deps):`, so dependency bump
 become patch releases on their own.
 
 The old `release:major` / `release:minor` / `release:patch` labels are gone.
-Don't hand-edit `CHANGELOG.md`, `version.txt`, or tags, release-please owns them.
+Don't hand-edit `CHANGELOG.md`, `version.txt`, or tags; release-please owns them.
 
 ### Pull Request Guidelines
 
