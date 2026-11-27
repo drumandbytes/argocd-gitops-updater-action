@@ -511,7 +511,7 @@ MIT License, see [LICENSE](LICENSE)
 
 ## Show your support
 
-If this action helps you, please consider giving it a star! ⭐
+If this action helps you, a star helps others find it.
 
 ## How it was made
 
