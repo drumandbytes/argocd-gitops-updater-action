@@ -8,8 +8,8 @@
 
 `action.yml` is the API, read it directly for the full input/output list rather than trusting this summary. Key points not obvious from a skim:
 - `create-pr` uses `peter-evans/create-pull-request`; PR creation is skipped entirely in `dry-run` mode.
-- When `auto-discover: true` finds new resources, it opens a *separate* discovery PR and the run stops there (`exit 0`), version updates only happen on a subsequent run, after that PR is reviewed/merged.
-- Notifications (Slack/Teams/Discord/Telegram) are independent, all-optional, fire-and-forget (`|| echo "Failed to send..."`, a bad webhook never fails the job).
+- When `auto-discover: true` finds new resources, it opens a *separate* discovery PR and the run stops there (`exit 0`); version updates only happen on a subsequent run, after that PR is reviewed/merged.
+- Notifications (Slack/Teams/Discord/Telegram) are independent, all-optional, fire-and-forget (`|| echo "Failed to send..."`: a bad webhook never fails the job).
 
 ## Local Dev
 
