@@ -20,7 +20,7 @@ ruff check .github/scripts/
 ruff format --check .github/scripts/
 ```
 
-CI (`drumandbytes/reusable-actions/.github/workflows/python-action-ci.yml`) gates on all three: `ruff check`, `ruff format --check`, and `pytest`. Running `ruff check` alone can pass locally while CI still fails on formatting, always run `ruff format --check` (or just `ruff format`) before pushing.
+CI (`drumandbytes/reusable-actions/.github/workflows/python-action-ci.yml`) gates on all three: `ruff check`, `ruff format --check`, and `pytest`. Running `ruff check` alone can pass locally while CI still fails on formatting; always run `ruff format --check` (or just `ruff format`) before pushing.
 
 ## Release
 
