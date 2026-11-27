@@ -24,9 +24,9 @@ Automatically keep your GitOps repositories up-to-date by checking for new versi
 - Semantic Versioning: Intelligent version comparison and updates
 - GitOps Native: Works with ArgoCD Applications and Kustomize
 
-## Quick Start
+## Quick start
 
-### Basic Usage
+### Basic usage
 
 ```yaml
 name: Update Versions
@@ -48,7 +48,7 @@ jobs:
           create-pr: true
 ```
 
-### With Auto-Discovery
+### With auto-discovery
 
 ```yaml
 - uses: drumandbytes/argocd-gitops-updater-action@v2
@@ -58,7 +58,7 @@ jobs:
     pr-title: 'chore: update dependencies'
 ```
 
-### With Docker Hub Authentication
+### With Docker Hub authentication
 
 ```yaml
 - uses: drumandbytes/argocd-gitops-updater-action@v2
@@ -69,7 +69,7 @@ jobs:
     create-pr: true
 ```
 
-### With Notifications
+### With notifications
 
 ```yaml
 - uses: drumandbytes/argocd-gitops-updater-action@v2
@@ -80,11 +80,11 @@ jobs:
     slack-webhook-url: ${{ secrets.SLACK_WEBHOOK_URL }}
 ```
 
-## Configuration File
+## Configuration file
 
 You can either **create `.update-config.yaml` manually** or **use auto-discovery to generate it automatically**.
 
-### Manual Configuration
+### Manual configuration
 
 Create `.update-config.yaml` in your repository:
 
@@ -143,7 +143,7 @@ ignore:
       versionPattern: "^25\\."  # Ignore version 25.x
 ```
 
-### Auto-Discovery (Recommended for Getting Started)
+### Auto-discovery (recommended for getting started)
 
 **Don't want to create the config manually?** Use auto-discovery:
 
@@ -165,7 +165,7 @@ This will:
 
 After merging the auto-discovery PR, subsequent runs will use the config file for updates. You can run auto-discovery periodically to find new resources, or disable it and only use the existing config.
 
-See [Auto-Discovery Workflow](#auto-discovery-workflow) for a complete example.
+See [Auto-discovery workflow](#auto-discovery-workflow) for a complete example.
 
 ## Inputs
 
@@ -203,9 +203,9 @@ See [Auto-Discovery Workflow](#auto-discovery-workflow) for a complete example.
 | `pr-number` | Version update pull request number (if created) |
 | `pr-url` | Version update pull request URL (if created) |
 
-## Advanced Usage
+## Advanced usage
 
-### Auto-Discovery Workflow
+### Auto-discovery workflow
 
 Automatically discover all Helm charts and Docker images in your repository:
 
@@ -234,7 +234,7 @@ This will:
 3. Create a PR with updated `.update-config.yaml`
 4. Stop before running version updates (you review and merge first)
 
-### Dry Run Mode
+### Dry run mode
 
 Test without making changes:
 
@@ -245,7 +245,7 @@ Test without making changes:
     dry-run: true
 ```
 
-### Notifications with Built-in Support
+### Notifications with built-in support
 
 **Recommended:** Use the action's built-in notification support for Slack, Discord, Microsoft Teams, or Telegram:
 
@@ -254,7 +254,7 @@ Test without making changes:
   with:
     config-path: '.update-config.yaml'
     create-pr: true
-    # Built-in notification support - automatically sends formatted updates
+    # Built-in notification support: automatically sends formatted updates
     notification-method: slack
     slack-webhook-url: ${{ secrets.SLACK_WEBHOOK_URL }}
 ```
@@ -267,9 +267,9 @@ Test without making changes:
 
 **Supported methods:** `slack`, `discord`, `microsoft-teams`, `telegram`, or `none`
 
-See [Notification Examples](#-notification-examples) section below for detailed setup instructions for each platform.
+See [Notification examples](#notification-examples) section below for detailed setup instructions for each platform.
 
-### Using Outputs
+### Using outputs
 
 ```yaml
 - uses: drumandbytes/argocd-gitops-updater-action@v2
@@ -291,9 +291,9 @@ See [Notification Examples](#-notification-examples) section below for detailed 
       });
 ```
 
-## Authentication Setup
+## Authentication setup
 
-### Docker Hub (Recommended)
+### Docker Hub (recommended)
 
 Increase rate limits from 100 to 200 requests per 6 hours:
 
@@ -320,9 +320,9 @@ The action automatically uses `${{ github.token }}` for ghcr.io authentication. 
     github-token: ${{ secrets.CUSTOM_GITHUB_TOKEN }}
 ```
 
-## Performance & Rate Limits
+## Performance and rate limits
 
-### Performance Features
+### Performance features
 
 - **Async Processing**: Concurrent async requests for fast version checks
 - **Smart Rate Limiting**: Per-registry semaphores prevent API throttling
@@ -332,7 +332,7 @@ The action automatically uses `${{ github.token }}` for ghcr.io authentication. 
 - **Helm Concurrency**: 5 parallel Helm chart checks
 - **Typical Performance**: ~40-60s for 10-15 resources
 
-### Registry Rate Limits
+### Registry rate limits
 
 | Registry | Anonymous | Authenticated | Action Limits |
 |----------|-----------|---------------|---------------|
@@ -343,7 +343,7 @@ The action automatically uses `${{ github.token }}` for ghcr.io authentication. 
 
 **Tip**: Authenticate with Docker Hub to increase rate limits (100→200 req/6h) and concurrency (3→5).
 
-## Supported Registries
+## Supported registries
 
 - Docker Hub (`dockerhub`, `docker.io`)
 - GitHub Container Registry (`ghcr.io`)
@@ -352,7 +352,7 @@ The action automatically uses `${{ github.token }}` for ghcr.io authentication. 
 - Amazon ECR (public)
 - Custom registries with standard APIs
 
-## Notification Examples
+## Notification examples
 
 **The action has built-in notification support** - no need to use external notification actions! Simply configure the appropriate webhook URL and notification method in the action inputs.
 
@@ -464,26 +464,26 @@ telegram-chat-id: ${{ secrets.TELEGRAM_CHAT_ID }}
 
 ## Troubleshooting
 
-### Rate Limit Errors (429)
+### Rate limit errors (429)
 
 **Problem**: Too many requests to Docker Hub
 
 **Solution**:
-1. **Add Docker Hub authentication** - Doubles rate limit from 100 to 200 requests per 6 hours (see [Authentication Setup](#-authentication-setup))
+1. **Add Docker Hub authentication**: doubles rate limit from 100 to 200 requests per 6 hours (see [Authentication setup](#authentication-setup))
 2. **Reduce update frequency** - Run weekly instead of daily (change `cron` schedule)
 
-### Major Version Not Updating
+### Major version not updating
 
 This is by design. The action only updates within the same major version for safety. Major version updates are reported in notifications but require manual intervention.
 
-### Auto-Discovery Not Finding Resources
+### Auto-discovery not finding resources
 
 **Check**:
 1. Resources are in standard ArgoCD/Kustomize formats
 2. YAML files have correct structure
 3. Run with `dry-run: true` to see what's being processed
 
-### PR Creation Fails
+### PR creation fails
 
 **Common causes**:
 1. No changes detected (check with `dry-run: true` first)
@@ -501,7 +501,7 @@ The codebase includes:
 
 ## License
 
-MIT License - see [LICENSE](LICENSE) file for details
+MIT License, see [LICENSE](LICENSE)
 
 ## Links
 
@@ -509,7 +509,7 @@ MIT License - see [LICENSE](LICENSE) file for details
 - [Changelog](CHANGELOG.md)
 - [Contributing Guide](CONTRIBUTING.md)
 
-## ⭐ Show Your Support
+## Show your support
 
 If this action helps you, please consider giving it a star! ⭐
 
