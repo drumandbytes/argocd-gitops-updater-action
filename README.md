@@ -354,7 +354,7 @@ The action automatically uses `${{ github.token }}` for ghcr.io authentication. 
 
 ## Notification examples
 
-**The action has built-in notification support** - no need to use external notification actions! Simply configure the appropriate webhook URL and notification method in the action inputs.
+**The action has built-in notification support**: no need to use external notification actions! Configure the appropriate webhook URL and notification method in the action inputs.
 
 All notifications automatically include:
 - Update completion status
@@ -470,7 +470,7 @@ telegram-chat-id: ${{ secrets.TELEGRAM_CHAT_ID }}
 
 **Solution**:
 1. **Add Docker Hub authentication**: doubles rate limit from 100 to 200 requests per 6 hours (see [Authentication setup](#authentication-setup))
-2. **Reduce update frequency** - Run weekly instead of daily (change `cron` schedule)
+2. **Reduce update frequency**: Run weekly instead of daily (change `cron` schedule)
 
 ### Major version not updating
 
