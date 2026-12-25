@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.10](https://github.com/drumandbytes/argocd-gitops-updater-action/compare/v2.2.9...v2.2.10) (2026-12-25)
+
+
+### Bug Fixes
+
+* **deps:** bump peter-evans/create-pull-request ([5e860bc](https://github.com/drumandbytes/argocd-gitops-updater-action/commit/5e860bcf3edf97e6ba1a39f6d714ecb2b7c17e1f))
+
 ## [2.2.9](https://github.com/drumandbytes/argocd-gitops-updater-action/compare/v2.2.8...v2.2.9) (2026-11-20)
 
 
